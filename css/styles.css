@@ -948,6 +948,98 @@
       block-size: 1.125rem;
     }
   }
+
+  /* Privacy Policy Page */
+  .policy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    h1 {
+      font-size: clamp(1.85rem, 1.4rem + 2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-block-end: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-block-end: 0.75rem;
+    }
+
+    p + p,
+    p + ul,
+    p + ol,
+    ul + p,
+    ol + p {
+      margin-block-start: 0.75rem;
+    }
+
+    ul,
+    ol {
+      padding-inline-start: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    li::marker {
+      color: var(--brand);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      padding-block: 0.15rem;
+      padding-inline: 0.4rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--brand-hover);
+      }
+    }
+  }
+
+  .policy-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-block-start: 1rem;
+  }
+
+  .policy-meta-item {
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-alt);
+    border: 1px solid var(--border-subtle);
+
+    dt {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-block-end: 0.25rem;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+  }
 }
 
 @layer utilities {
