@@ -105,7 +105,7 @@
             </div>
             <div class="policy-meta-item">
               <dt>Effective &amp; Last Updated</dt>
-              <dd><time datetime="2026-12-05">December 5, 2026</time></dd>
+              <dd><time datetime="2026-12-07">December 7, 2026</time></dd>
             </div>
           </dl>
         </div>
@@ -150,27 +150,39 @@
             Prism</strong> (<code>dev.mahdins.phaseprism</code>), <strong>Gridlock
             Escape</strong> (<code>dev.mahdins.gridlockescape</code>), or
             <strong>Ironfall</strong> (<code>dev.mahdins.ironfall</code>)—requires
-            an account, registration, or sign-in, and the developer does not operate any
-            backend servers or directly collect, store, or sell your personal data (such
-            as your name, email address, phone number, contacts, photos,
-            microphone/camera input, or precise GPS location) or first-party analytics.
+            user registration or personal credentials (such as your name, email
+            address, phone number, contacts, photos, microphone/camera input, or
+            precise GPS location), and the developer never sells user data.
           </p>
-          <p>
-            However, these applications integrate the <strong>Google AdMob</strong>
-            advertising SDK (see Section 4 below), which may automatically collect
-            device and advertising identifiers (including the Android Advertising ID,
-            <code>AD_ID</code>), IP address (for approximate/coarse region), ad
-            interaction events, and basic diagnostic/performance signals to serve and
-            measure ads.
-          </p>
+          <ul>
+            <li>
+              <strong>Dig Deep, Gridlock Escape &amp; Ironfall:</strong> Do not collect
+              first-party analytics, crash telemetry, or cloud save data. Only the
+              <strong>Google AdMob</strong> SDK (Section 4) may automatically collect
+              device/advertising identifiers (<code>AD_ID</code>), IP address (coarse
+              region), ad interactions, and ad diagnostics.
+            </li>
+            <li>
+              <strong>OmniFire: Retro Chord Strum &amp; Phase Prism:</strong> In
+              addition to <strong>Google AdMob</strong>, these two apps use
+              <strong>Google Firebase</strong> services (Section 4) to provide
+              anonymous cloud save sync and gameplay telemetry. This involves an
+              automatically generated <strong>Anonymous User ID</strong> (via Firebase
+              Authentication), gameplay progress/preferences stored in Cloud Firestore,
+              app interaction events (via Firebase Analytics, such as songs/runs
+              started or completed and feature usage), and—in
+              <strong>OmniFire</strong>—crash logs and diagnostics (via Firebase
+              Crashlytics).
+            </li>
+          </ul>
         </section>
 
         <section class="vtimeline-content" id="local-storage">
-          <h2>3. Local On-Device Storage</h2>
+          <h2>3. Local On-Device Storage &amp; Cloud Save</h2>
           <p>
             All gameplay progress, scores, unlocks, achievements, and preferences are
-            stored strictly locally on your device inside Android's standard
-            application-private storage:
+            stored locally on your device inside Android's standard application-private
+            storage:
           </p>
           <ul>
             <li>
@@ -180,11 +192,13 @@
             <li>
               <strong>OmniFire: Retro Chord Strum:</strong> Stores earned Stars, Fire
               Sparks, unlocked cassette tapes, synth voices, drum grooves, and audio
-              calibration/sound/haptic settings locally.
+              calibration/sound/haptic settings locally and syncs save data to Cloud
+              Firestore under an anonymous Firebase User ID.
             </li>
             <li>
               <strong>Phase Prism:</strong> Stores best score, shattered crystal
-              progress, unlocked prism skins, and sound/haptic settings locally.
+              progress, unlocked prism skins, and sound/haptic settings locally and
+              syncs save data to Cloud Firestore under an anonymous Firebase User ID.
             </li>
             <li>
               <strong>Gridlock Escape:</strong> Stores level completion, star ratings,
@@ -197,39 +211,54 @@
             </li>
           </ul>
           <p>
-            This local save data never leaves your device and is never transmitted to
-            the developer.
+            For <strong>Dig Deep</strong>, <strong>Gridlock Escape</strong>, and
+            <strong>Ironfall</strong>, save data never leaves your device. For
+            <strong>OmniFire</strong> and <strong>Phase Prism</strong>, cloud save data
+            is scoped strictly to your anonymous Firebase User ID and contains no
+            personal contact information.
           </p>
         </section>
 
         <section class="vtimeline-content" id="third-party-services">
-          <h2>4. Third-Party Services, SDKs, and Advertising</h2>
-          <p>
-            <strong>Dig Deep</strong> (<code>dev.mahdins.digdeep</code>),
-            <strong>OmniFire: Retro Chord Strum</strong> (<code>dev.mahdins.omnifire</code>),
-            <strong>Phase Prism</strong> (<code>dev.mahdins.phaseprism</code>),
-            <strong>Gridlock Escape</strong> (<code>dev.mahdins.gridlockescape</code>),
-            and <strong>Ironfall</strong> (<code>dev.mahdins.ironfall</code>)
-            contain <strong>no</strong> in-app purchases, and display ads (such as
-            banner ads and optional rewarded video ads for coin/offline-earnings boosts
-            in Dig Deep, locked track/voice previews in OmniFire, an optional rewarded
-            ad revive in Phase Prism, extra hints or level skips in Gridlock Escape, or
-            Radar Scan, Emergency Revive, and 2x Credits in Ironfall) via
-            <strong>Google AdMob</strong>, using Google's
-            <strong>User Messaging Platform (UMP)</strong> to manage regional ad
-            consent.
-          </p>
-          <p>
-            AdMob may process your Android Advertising ID (<code>AD_ID</code>), IP
-            address, device information, and ad interaction data in accordance with
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>
-            and
-            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.
-            Where required by law (such as in the EEA, UK, or Switzerland), you can
-            review or withdraw ad consent anytime via the in-app privacy options in
-            <strong>Settings</strong>, or manage ad personalization and reset your
-            Advertising ID in Android (<strong>Settings → Google → Ads</strong>).
-          </p>
+          <h2>4. Third-Party Services, SDKs, In-App Purchases &amp; Advertising</h2>
+          <ul>
+            <li>
+              <strong>Google AdMob &amp; UMP (All Covered Apps):</strong> All five
+              apps display ads (banner ads and/or optional rewarded video ads) via
+              <strong>Google AdMob</strong> and use Google's
+              <strong>User Messaging Platform (UMP)</strong> to manage regional ad
+              consent. AdMob may process your Android Advertising ID
+              (<code>AD_ID</code>), IP address, device information, and ad interaction
+              data under
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>
+              and
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.
+              Where required by law (e.g., EEA, UK, Switzerland), you can review or
+              withdraw ad consent anytime via the in-app privacy options in
+              <strong>Settings</strong>, or reset your Advertising ID in Android
+              (<strong>Settings → Google → Ads</strong>).
+            </li>
+            <li>
+              <strong>Google Firebase (OmniFire &amp; Phase Prism):</strong> Both apps
+              use <strong>Firebase Authentication</strong> (anonymous sign-in),
+              <strong>Cloud Firestore</strong> (cloud save), and
+              <strong>Firebase Analytics</strong> (gameplay interaction events);
+              <strong>OmniFire</strong> also uses <strong>Firebase Crashlytics</strong>
+              (crash logs and diagnostics). See
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a>
+              for details on how Google processes Firebase data.
+            </li>
+            <li>
+              <strong>Google Play Billing / In-App Purchases (OmniFire):</strong>
+              <strong>OmniFire: Retro Chord Strum</strong> offers an optional one-time
+              in-app purchase (such as "Remove Ads") processed securely by
+              <strong>Google Play Billing</strong>. The developer does not collect,
+              process, or store payment card or billing details. <strong>Dig
+              Deep</strong>, <strong>Phase Prism</strong>, <strong>Gridlock
+              Escape</strong>, and <strong>Ironfall</strong> contain no in-app
+              purchases.
+            </li>
+          </ul>
         </section>
 
         <section class="vtimeline-content" id="children-privacy">
@@ -252,12 +281,17 @@
         <section class="vtimeline-content" id="data-retention-deletion">
           <h2>6. Data Retention and Deletion</h2>
           <p>
-            <strong>Server-Side Data:</strong> The developer holds no server-side user
-            data or accounts for <strong>Dig Deep</strong>, <strong>OmniFire: Retro
-            Chord Strum</strong>, <strong>Phase Prism</strong>, <strong>Gridlock
-            Escape</strong>, or <strong>Ironfall</strong>. For data processed by Google
-            AdMob, retention and deletion are governed by Google's privacy policies and
-            your Android Advertising ID controls.
+            <strong>Cloud &amp; Third-Party Data:</strong> The developer holds no
+            server-side accounts or personal contact records for any covered app. For
+            <strong>OmniFire: Retro Chord Strum</strong> and <strong>Phase
+            Prism</strong>, anonymous Cloud Firestore save data is associated only with
+            a device-generated anonymous Firebase User ID; clearing app storage or
+            uninstalling resets that local session, and you may request deletion of
+            cloud save data by emailing
+            <a href="mailto:hi@mahdins.dev">hi@mahdins.dev</a>. For data processed by
+            Google AdMob, Google Firebase Analytics, or Crashlytics, retention and
+            deletion are governed by Google's privacy policies and your Android
+            Advertising ID controls.
           </p>
           <p>
             <strong>Deleting Local App Data:</strong> You have full control over your
