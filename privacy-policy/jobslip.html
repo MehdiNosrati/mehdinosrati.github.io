@@ -141,26 +141,35 @@
         </section>
 
         <section class="vtimeline-content" id="user-initiated-exports">
-          <h2>3. User-Initiated Exports &amp; Sharing</h2>
+          <h2>3. User-Initiated Exports, Backups &amp; Sharing</h2>
           <p>
             JobSlip only exports or shares your documents and backups when you
             explicitly tap an export action (such as generating a client estimate or
             invoice PDF, exporting a <code>.csv</code> summary, or creating a local
-            <code>.zip</code> backup archive). Exported files are generated locally and
-            saved or shared solely through Android's system file picker or share sheet
-            at your direction.
+            <code>.jobslip.zip</code> backup archive). Exported files are generated
+            locally and saved or shared solely through Android's system file picker or
+            share sheet at your direction.
+          </p>
+          <p>
+            Because JobSlip stores all records strictly on-device without cloud sync,
+            you are responsible for maintaining your own backups (such as exporting
+            <code>.jobslip.zip</code> archives) to prevent data loss if your device is
+            lost, damaged, or reset.
           </p>
         </section>
 
         <section class="vtimeline-content" id="analytics-crash-reporting">
-          <h2>4. Diagnostics &amp; App Telemetry</h2>
+          <h2>4. Diagnostics, Attribution &amp; App Telemetry</h2>
           <p>
-            To maintain app stability and fix crashes, <strong>JobSlip</strong> uses
-            <strong>Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong>
-            (provided by Google). These services may collect device/app instance
-            identifiers, crash stack traces, diagnostic logs, and non-personal app
-            interaction events (such as screen views, feature usage, and purchase flow
-            events), transmitted over encrypted HTTPS connections. JobSlip does
+            To maintain app stability, fix crashes, and measure install attribution,
+            <strong>JobSlip</strong> uses <strong>Firebase Analytics</strong>,
+            <strong>Firebase Crashlytics</strong>, and <strong>Google Play Install
+            Referrer</strong> (provided by Google). These services may collect
+            pseudonymous device/app instance identifiers, crash stack traces,
+            diagnostic logs, install referrer tokens, and non-personal app interaction
+            events (such as screen views, feature usage, and purchase flow events),
+            transmitted over encrypted HTTPS connections and honoring applicable
+            regional consent requirements (such as EEA/UK Consent Mode). JobSlip does
             <strong>not</strong> log or upload your client names, contact details,
             invoice amounts/contents, customer signatures, or job photos to Firebase.
           </p>
@@ -181,9 +190,13 @@
             </li>
             <li>
               <strong>Pro Upgrade (Google Play Billing):</strong> JobSlip offers
-              optional Pro upgrades processed securely through <strong>Google Play
-              Billing</strong>. The developer does not collect, process, or store any
-              payment card or billing details.
+              optional Pro upgrades (including subscription and one-time lifetime
+              options) processed securely through <strong>Google Play Billing</strong>.
+              Subscriptions can be canceled anytime with 1 tap in Google Play. The
+              developer does not collect, process, or store any payment card or billing
+              details, and JobSlip never processes or touches client invoice payments
+              (if you add your own external payment link, JobSlip simply renders that
+              URL as a QR code on your PDF).
             </li>
           </ul>
         </section>
@@ -241,8 +254,25 @@
           </p>
         </section>
 
+        <section class="vtimeline-content" id="disclaimers-user-responsibility">
+          <h2>9. Document Tool Disclaimer &amp; User Responsibilities</h2>
+          <ul>
+            <li>
+              <strong>Not Tax, Accounting, or Legal Advice:</strong> JobSlip is an
+              offline document creation tool, not tax, accounting, or legal advice.
+              Users are responsible for verifying tax calculations, invoice accuracy,
+              and compliance with local tax or e-invoicing regulations.
+            </li>
+            <li>
+              <strong>Client Permissions:</strong> Users are responsible for obtaining
+              any required client consent before photographing private property or
+              collecting customer signatures.
+            </li>
+          </ul>
+        </section>
+
         <section class="vtimeline-content" id="policy-changes">
-          <h2>9. Changes to This Privacy Policy</h2>
+          <h2>10. Changes to This Privacy Policy</h2>
           <p>
             We may update this Privacy Policy from time to time. Any updates will be
             posted at this URL
@@ -252,7 +282,7 @@
         </section>
 
         <section class="vtimeline-content" id="contact-us">
-          <h2>10. Contact Us</h2>
+          <h2>11. Contact Us</h2>
           <p>
             If you have any questions or concerns regarding this Privacy Policy or
             <strong>JobSlip</strong> (<code>dev.mahdins.jobslip</code>), please
